@@ -982,6 +982,58 @@
         }
 
         /* ========== SVG GRADIENT ========== */
+        .sidebar-content,
+        .bookshelf,
+        .timeline-horizontal {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(212, 165, 116, 0.18) transparent;
+        }
+
+        .sidebar-content:hover,
+        .bookshelf:hover,
+        .timeline-horizontal:hover {
+            scrollbar-color: rgba(212, 165, 116, 0.48) transparent;
+        }
+
+        .sidebar-content.is-scrolling,
+        .bookshelf.is-scrolling,
+        .timeline-horizontal.is-scrolling {
+            scrollbar-color: rgba(212, 165, 116, 0.58) transparent;
+        }
+
+        .sidebar-content::-webkit-scrollbar,
+        .bookshelf::-webkit-scrollbar,
+        .timeline-horizontal::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-track,
+        .bookshelf::-webkit-scrollbar-track,
+        .timeline-horizontal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-content::-webkit-scrollbar-thumb,
+        .bookshelf::-webkit-scrollbar-thumb,
+        .timeline-horizontal::-webkit-scrollbar-thumb {
+            background: rgba(212, 165, 116, 0.18);
+            border-radius: 999px;
+            transition: background var(--transition-fast);
+        }
+
+        .sidebar-content:hover::-webkit-scrollbar-thumb,
+        .bookshelf:hover::-webkit-scrollbar-thumb,
+        .timeline-horizontal:hover::-webkit-scrollbar-thumb {
+            background: rgba(212, 165, 116, 0.48);
+        }
+
+        .sidebar-content.is-scrolling::-webkit-scrollbar-thumb,
+        .bookshelf.is-scrolling::-webkit-scrollbar-thumb,
+        .timeline-horizontal.is-scrolling::-webkit-scrollbar-thumb {
+            background: rgba(212, 165, 116, 0.58);
+        }
+
         svg {
             display: none;
         }
@@ -1054,6 +1106,17 @@
 
     <!-- JavaScript -->
     <script>
+        document.querySelectorAll('.sidebar-content, .bookshelf, .timeline-horizontal').forEach(section => {
+            let scrollEndTimer;
+            section.addEventListener('scroll', () => {
+                section.classList.add('is-scrolling');
+                clearTimeout(scrollEndTimer);
+                scrollEndTimer = setTimeout(() => {
+                    section.classList.remove('is-scrolling');
+                }, 700);
+            }, { passive: true });
+        });
+
         // ========== NAVIGATION FUNCTIONS ==========
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
