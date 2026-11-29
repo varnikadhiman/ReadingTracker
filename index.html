@@ -1086,6 +1086,7 @@
                     <div class="tab" data-category="Non-Fiction">Non-Fiction</div>
                     <div class="tab" data-category="Did Not Finish">Did Not Finish</div>
                     <div class="tab" data-category="Not Recommended">Not Recommended</div>
+                    <div class="tab" data-category="TBR">TBR</div>
                 </div>
 
                 <div class="bookshelf" id="bookshelf">
@@ -1144,18 +1145,21 @@ function setupFiltersAndListeners() {
             
             bookItems.forEach(book => {
                 const categories = book.getAttribute('data-categories').split(',').map(c => c.trim());
+                const isTBR = book.classList.contains('tbr-item');
                 
                 if (selectedCategory === 'all books') {
-                    book.style.display = 'flex';
+                    book.style.display = isTBR ? 'none' : 'flex';
+                } else if (selectedCategory === 'TBR') {
+                    book.style.display = isTBR ? 'flex' : 'none';
                 } else {
-                    book.style.display = categories.includes(selectedCategory) ? 'flex' : 'none';
+                    book.style.display = (!isTBR && categories.includes(selectedCategory)) ? 'flex' : 'none';
                 }
             });
         });
     });
 
     bookItems.forEach(book => {
-        book.style.display = 'flex';
+        book.style.display = book.classList.contains('tbr-item') ? 'none' : 'flex';
         
         // Add DNF class if it's a "Did Not Finish" book
         if (book.getAttribute('data-status') === 'Did Not Finish') {
@@ -1166,6 +1170,34 @@ function setupFiltersAndListeners() {
             // Remove active state from all books
             bookItems.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
+
+            if (this.classList.contains('tbr-item')) {
+                const title = this.getAttribute('data-title');
+                const author = this.getAttribute('data-author');
+                const amazonLink = this.getAttribute('data-amazon-link');
+                const description = this.getAttribute('data-description');
+
+                bookDetailsPanel.innerHTML = `
+                    <div class="detail-section">
+                        <div class="detail-label">Book Name</div>
+                        <div class="detail-value">${title}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Author Name</div>
+                        <div class="detail-value">${author}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Amazon India</div>
+                        <div class="detail-value"><a href="${amazonLink}" target="_blank" rel="noopener noreferrer">View on Amazon India</a></div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Description</div>
+                        <div class="detail-description ${description ? '' : 'loading'}">${description || 'Fetching description...'}</div>
+                    </div>
+                `;
+                bookDetailsPanel.classList.remove('empty', 'dnf-book');
+                return;
+            }
 
             // Get book data
             const title = this.getAttribute('data-title');
@@ -1957,6 +1989,118 @@ async function fetchBookCovers(booksData = []) {
 }
 
 // ========== LOAD BOOKS FROM JSON ==========
+async function loadTBRFromJSON() {
+    const bookshelf = document.getElementById('bookshelf');
+    const response = await fetch('./tbr.json');
+    const data = await response.json();
+
+    data.books.forEach(book => {
+        const bookItem = document.createElement('div');
+        bookItem.className = 'book-item tbr-item';
+        bookItem.textContent = book.title;
+        bookItem.setAttribute('data-categories', 'TBR');
+        bookItem.setAttribute('data-title', book.title);
+        bookItem.setAttribute('data-author', book.author);
+        bookItem.setAttribute('data-genre', 'Fetching genre...');
+        bookItem.setAttribute('data-price', 'Fetching price...');
+        bookItem.setAttribute('data-amazon-link',
+            `https://www.amazon.in/s?k=${encodeURIComponent(`${book.title} ${book.author}`)}`
+        );
+        bookItem.setAttribute('data-tbr', 'true');
+        bookshelf.appendChild(bookItem);
+    });
+
+    fetchTBRMetadata(data.books);
+}
+
+async function fetchTBRMetadata(books) {
+    const items = Array.from(document.querySelectorAll('.tbr-item'));
+
+    const searchGoogleBook = async (book) => {
+        try {
+            const query = `intitle:${book.title}+inauthor:${book.author}`;
+            const response = await fetch(
+                `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=5&country=IN`,
+                { signal: AbortSignal.timeout(7000) }
+            );
+            if (!response.ok) return null;
+            const data = await response.json();
+            return data.items?.[0]?.volumeInfo || null;
+        } catch (error) {
+            return null;
+        }
+    };
+
+    for (let index = 0; index < items.length; index++) {
+        const item = items[index];
+        const book = books[index];
+        if (!book) continue;
+
+        const metadata = await searchGoogleBook(book);
+
+        if (metadata) {
+            const categories = metadata.categories || [];
+            const genre = categories[0] || 'Genre unavailable';
+            const description = cleanDescription(metadata.description || '');
+            const saleInfo = metadata.saleInfo || {};
+            const price = saleInfo.retailPrice || saleInfo.listPrice;
+
+            item.setAttribute('data-genre', genre);
+            if (description) item.setAttribute('data-description', description);
+            else item.setAttribute('data-description', 'Description unavailable');
+
+            if (price?.amount && price.currencyCode === 'INR') {
+                item.setAttribute('data-price', `₹${Number(price.amount).toLocaleString('en-IN')}`);
+            } else {
+                item.setAttribute('data-price', 'Price unavailable');
+            }
+
+            const googleCover = metadata.imageLinks?.extraLarge ||
+                metadata.imageLinks?.large ||
+                metadata.imageLinks?.medium ||
+                metadata.imageLinks?.thumbnail;
+            if (googleCover) {
+                applyTBRCover(item, googleCover.replace('http://', 'https://'));
+                continue;
+            }
+        } else {
+            item.setAttribute('data-genre', 'Genre unavailable');
+            item.setAttribute('data-price', 'Price unavailable');
+            item.setAttribute('data-description', 'Description unavailable');
+        }
+
+        const cover = await fetchTBRCover(book);
+        if (cover) {
+            applyTBRCover(item, cover);
+        }
+    }
+}
+
+function applyTBRCover(item, cover) {
+    const img = new Image();
+    img.onload = () => {
+        item.style.backgroundImage = `url("${cover}")`;
+        item.style.backgroundSize = 'cover';
+        item.style.backgroundPosition = 'center';
+        item.textContent = '';
+        item.setAttribute('data-loaded', 'true');
+    };
+    img.src = cover;
+}
+
+async function fetchTBRCover(book) {
+    try {
+        const query = `https://openlibrary.org/search.json?title=${encodeURIComponent(book.title)}&author=${encodeURIComponent(book.author)}&limit=1`;
+        const response = await fetch(query, { signal: AbortSignal.timeout(7000) });
+        if (!response.ok) return null;
+        const data = await response.json();
+        const coverId = data.docs?.[0]?.cover_i;
+        return coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : null;
+    } catch (error) {
+        return null;
+    }
+}
+
 async function loadBooksFromJSON() {
     try {
         const response = await fetch('./books.json');
@@ -1986,6 +2130,8 @@ async function loadBooksFromJSON() {
             bookshelf.appendChild(bookItem);
         });
         
+        await loadTBRFromJSON();
+
         // Build reading history timeline from JSON
         buildReadingHistory(data.books);
         
