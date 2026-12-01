@@ -395,6 +395,21 @@
             word-wrap: break-word;
         }
 
+        .tbr-amazon-link,
+        .tbr-amazon-link:visited {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px solid rgba(244, 216, 168, 0.4);
+            border-radius: var(--radius-sm);
+            background: rgba(244, 216, 168, 0.18);
+            color: var(--candlelight);
+            text-decoration: none;
+        }
+
+        .tbr-amazon-link:hover {
+            background: rgba(244, 216, 168, 0.3);
+        }
+
         /* PAPER BACKGROUND FOR FULL DESCRIPTION */
         .detail-section:last-child {
             background: url('./scrollpaper.png');
@@ -1188,7 +1203,7 @@ function setupFiltersAndListeners() {
                     </div>
                     <div class="detail-section">
                         <div class="detail-label">Amazon India</div>
-                        <div class="detail-value"><a href="${amazonLink}" target="_blank" rel="noopener noreferrer">View on Amazon India</a></div>
+                        <div class="detail-value"><a class="tbr-amazon-link" href="${amazonLink}" target="_blank" rel="noopener noreferrer">View on Amazon India</a></div>
                     </div>
                     <div class="detail-section">
                         <div class="detail-label">Description</div>
