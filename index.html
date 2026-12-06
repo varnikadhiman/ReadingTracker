@@ -2018,19 +2018,63 @@ async function loadTBRFromJSON() {
         bookItem.setAttribute('data-author', book.author);
         bookItem.setAttribute('data-genre', 'Fetching genre...');
         bookItem.setAttribute('data-price', 'Fetching price...');
+        if (book.isbn) {
+            bookItem.setAttribute('data-isbn', book.isbn);
+        }
         bookItem.setAttribute('data-amazon-link',
             `https://www.amazon.in/s?k=${encodeURIComponent(`${book.title} ${book.author}`)}`
         );
         bookItem.setAttribute('data-tbr', 'true');
+        bookItem.style.display = 'none';
         bookshelf.appendChild(bookItem);
     });
 
-    fetchTBRMetadata(data.books);
+    setupTBRCoverObserver(data.books);
 }
 
-async function fetchTBRMetadata(books) {
-    const items = Array.from(document.querySelectorAll('.tbr-item'));
+function setupTBRCoverObserver(books) {
+    const bookshelf = document.getElementById('bookshelf');
+    const entries = Array.from(bookshelf.querySelectorAll('.tbr-item'))
+        .map((item, index) => ({ item, book: books[index] }));
 
+    const requestCoversForVisibleItems = () => {
+        const shelfBounds = bookshelf.getBoundingClientRect();
+        const visibleEntries = entries.filter(({ item }) => {
+            if (item.hasAttribute('data-cover-requested')) return false;
+            const bounds = item.getBoundingClientRect();
+            return item.style.display !== 'none' &&
+                bounds.right > shelfBounds.left &&
+                bounds.left < shelfBounds.right;
+        });
+
+        visibleEntries.forEach(({ item }) => item.setAttribute('data-cover-requested', 'true'));
+        if (visibleEntries.length) fetchTBRMetadata(visibleEntries);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(observedEntries => {
+            const visibleEntries = observedEntries
+                .filter(entry => entry.isIntersecting)
+                .map(entry => entries.find(({ item }) => item === entry.target))
+                .filter(entry => entry && !entry.item.hasAttribute('data-cover-requested'));
+
+            visibleEntries.forEach(({ item }) => {
+                item.setAttribute('data-cover-requested', 'true');
+                observer.unobserve(item);
+            });
+            if (visibleEntries.length) fetchTBRMetadata(visibleEntries);
+        }, { root: bookshelf, rootMargin: '0px 120px' });
+
+        entries.forEach(({ item }) => observer.observe(item));
+        return;
+    }
+
+    document.querySelector('[data-category="TBR"]').addEventListener('click', requestCoversForVisibleItems);
+    bookshelf.addEventListener('scroll', requestCoversForVisibleItems, { passive: true });
+    window.addEventListener('resize', requestCoversForVisibleItems);
+}
+
+async function fetchTBRMetadata(entries) {
     const searchGoogleBook = async (book) => {
         try {
             const query = `intitle:${book.title}+inauthor:${book.author}`;
@@ -2046,13 +2090,17 @@ async function fetchTBRMetadata(books) {
         }
     };
 
-    for (let index = 0; index < items.length; index++) {
-        const item = items[index];
-        const book = books[index];
-        if (!book) continue;
-
+    const loadMetadata = async (item, book) => {
+        const knownIsbnCoverPromise = book.isbn
+            ? applyTBRCover(item, `https://books.google.com/books/content?vid=ISBN:${encodeURIComponent(book.isbn)}&printsec=frontcover&img=1&zoom=3&source=gbs_api`)
+            : Promise.resolve(false);
+        const openLibraryCoverPromise = fetchTBRCover(book).then(cover => {
+            if (cover && !item.hasAttribute('data-loaded')) {
+                applyFirstAvailableTBRCover(item, cover);
+            }
+            return cover;
+        });
         const metadata = await searchGoogleBook(book);
-
         if (metadata) {
             const categories = metadata.categories || [];
             const genre = categories[0] || 'Genre unavailable';
@@ -2070,49 +2118,152 @@ async function fetchTBRMetadata(books) {
                 item.setAttribute('data-price', 'Price unavailable');
             }
 
+            if (await knownIsbnCoverPromise) return;
+            if (item.hasAttribute('data-loaded')) return;
+
             const googleCover = metadata.imageLinks?.extraLarge ||
                 metadata.imageLinks?.large ||
                 metadata.imageLinks?.medium ||
                 metadata.imageLinks?.thumbnail;
-            if (googleCover) {
-                applyTBRCover(item, googleCover.replace('http://', 'https://'));
-                continue;
+            const isbn = metadata.industryIdentifiers?.find(identifier =>
+                identifier.type === 'ISBN_13' || identifier.type === 'ISBN_10'
+            )?.identifier;
+            const amazonCover = isbn
+                ? `https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(isbn)}.01.L.jpg`
+                : null;
+
+            if (googleCover && await applyTBRCover(item, googleCover.replace('http://', 'https://'))) {
+                return;
+            }
+
+            const openLibraryCover = await openLibraryCoverPromise;
+            if (openLibraryCover && await applyFirstAvailableTBRCover(item, openLibraryCover)) {
+                return;
+            }
+
+            if (amazonCover) {
+                await applyTBRCover(item, amazonCover);
             }
         } else {
             item.setAttribute('data-genre', 'Genre unavailable');
             item.setAttribute('data-price', 'Price unavailable');
             item.setAttribute('data-description', 'Description unavailable');
-        }
 
-        const cover = await fetchTBRCover(book);
-        if (cover) {
-            applyTBRCover(item, cover);
+            if (await knownIsbnCoverPromise) return;
+            const cover = await openLibraryCoverPromise;
+            if (cover) {
+                await applyFirstAvailableTBRCover(item, cover);
+            }
+        }
+    };
+
+    const queue = entries.filter(entry => entry.book);
+    let queueIndex = 0;
+    const workerCount = Math.min(4, queue.length);
+
+    await Promise.all(Array.from({ length: workerCount }, async () => {
+        while (queueIndex < queue.length) {
+            const entry = queue[queueIndex++];
+            await loadMetadata(entry.item, entry.book);
+        }
+    }));
+}
+
+async function applyFirstAvailableTBRCover(item, covers) {
+    for (const cover of covers) {
+        if (await applyTBRCover(item, cover)) {
+            return true;
         }
     }
+    return false;
 }
 
 function applyTBRCover(item, cover) {
-    const img = new Image();
-    img.onload = () => {
-        item.style.backgroundImage = `url("${cover}")`;
-        item.style.backgroundSize = 'cover';
-        item.style.backgroundPosition = 'center';
-        item.textContent = '';
-        item.setAttribute('data-loaded', 'true');
-    };
-    img.src = cover;
+    return new Promise(resolve => {
+        const img = new Image();
+        let settled = false;
+        const timeout = setTimeout(() => finish(false), 5000);
+        const finish = loaded => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            if (loaded && img.naturalWidth > 1 && img.naturalHeight > 1) {
+                item.style.backgroundImage = `url("${cover}")`;
+                item.style.backgroundSize = 'cover';
+                item.style.backgroundPosition = 'center';
+                item.textContent = '';
+                item.setAttribute('data-loaded', 'true');
+                resolve(true);
+                return;
+            }
+            resolve(false);
+        };
+        img.onload = () => finish(true);
+        img.onerror = () => finish(false);
+        img.src = cover;
+    });
 }
 
 async function fetchTBRCover(book) {
     try {
-        const query = `https://openlibrary.org/search.json?title=${encodeURIComponent(book.title)}&author=${encodeURIComponent(book.author)}&limit=1`;
-        const response = await fetch(query, { signal: AbortSignal.timeout(7000) });
-        if (!response.ok) return null;
-        const data = await response.json();
-        const coverId = data.docs?.[0]?.cover_i;
-        return coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : null;
+        const searchOpenLibrary = async (includeAuthor) => {
+            const query = `https://openlibrary.org/search.json?title=${encodeURIComponent(book.title)}` +
+                `${includeAuthor ? `&author=${encodeURIComponent(book.author)}` : ''}` +
+                '&limit=10&fields=title,author_name,cover_i,isbn';
+            const response = await fetch(query, { signal: AbortSignal.timeout(7000) });
+            if (!response.ok) return [];
+            const data = await response.json();
+            return data.docs || [];
+        };
+
+        const normalizedTitle = book.title.toLowerCase().replace(/[^\w\s]/g, '').trim();
+        const normalizedAuthor = book.author.toLowerCase().replace(/[^\w\s]/g, '').trim();
+        const matchesBook = doc => {
+            const title = (doc.title || '').toLowerCase().replace(/[^\w\s]/g, '').trim();
+            const authors = (doc.author_name || []).map(author =>
+                author.toLowerCase().replace(/[^\w\s]/g, '').trim()
+            );
+            const titleMatches = title === normalizedTitle;
+            const authorMatches = authors.some(author =>
+                author.includes(normalizedAuthor) || normalizedAuthor.includes(author)
+            );
+            return titleMatches && authorMatches;
+        };
+
+        let docs = await searchOpenLibrary(true);
+        let bestMatches = docs.filter(matchesBook);
+        const hasCoverOrIsbn = list => list.some(doc =>
+            doc.cover_i || (doc.isbn || []).some(isbn => /^\d{10}(\d{3})?$/.test(isbn))
+        );
+        if (!hasCoverOrIsbn(bestMatches)) {
+            docs = await searchOpenLibrary(false);
+            bestMatches = docs.filter(matchesBook);
+            if (!bestMatches.length) {
+                bestMatches = docs.filter(doc =>
+                    (doc.title || '').toLowerCase().replace(/[^\w\s]/g, '').trim() === normalizedTitle
+                );
+            }
+        }
+
+        const candidates = [];
+        const coverDoc = bestMatches.find(doc => doc.cover_i);
+        if (coverDoc) {
+            candidates.push(`https://covers.openlibrary.org/b/id/${coverDoc.cover_i}-L.jpg`);
+        }
+
+        const isbnDoc = bestMatches.find(doc =>
+            (doc.isbn || []).some(isbn => /^\d{10}(\d{3})?$/.test(isbn))
+        );
+        const isbn = isbnDoc?.isbn?.find(value => /^\d{10}(\d{3})?$/.test(value));
+        if (isbn) {
+            candidates.push(
+                `https://books.google.com/books/content?vid=ISBN:${encodeURIComponent(isbn)}&printsec=frontcover&img=1&zoom=3&source=gbs_api`,
+                `https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(isbn)}.01.L.jpg`
+            );
+        }
+        return candidates;
     } catch (error) {
-        return null;
+        return [];
     }
 }
 
