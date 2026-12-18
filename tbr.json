@@ -1,69 +1,328 @@
 {
   "books": [
-    {"title": "Human Sacrifices", "author": "María Fernanda Ampuero"},
-    {"title": "The Wife Upstairs", "author": "Freida McFadden"},
-    {"title": "Appetite for Innocence", "author": "Lucinda Berry"},
-    {"title": "The Push", "author": "Ashley Audrain"},
-    {"title": "The Perfect Son", "author": "Freida McFadden"},
-    {"title": "The Whisper Man", "author": "Alex North"},
-    {"title": "The Return of Ellie Black", "author": "Emiko Jean"},
-    {"title": "If You Tell", "author": "Gregg Olsen"},
-    {"title": "Don't Let Her Stay", "author": "Nicola Sanders"},
-    {"title": "The Dream Home", "author": "T.M. Logan"},
-    {"title": "Take It Back", "author": "Kia Abdullah"},
-    {"title": "Saving Noah", "author": "Lucinda Berry"},
-    {"title": "The Ex", "author": "Freida McFadden"},
-    {"title": "The Teacher", "author": "Freida McFadden"},
-    {"title": "Letters to Milena", "author": "Franz Kafka"},
-    {"title": "The Liar's Wife", "author": "Kiersten Modglin"},
-    {"title": "Everything We Never Said", "author": "Sloan Harlow"},
-    {"title": "When I Was You", "author": "Amber Garza"},
-    {"title": "Cain's Jawbone", "author": "E. Powys Mathers"},
-    {"title": "One's Company", "author": "Ashley Hutson"},
-    {"title": "The Coworker", "author": "Freida McFadden"},
-    {"title": "Life Ceremony", "author": "Sayaka Murata"},
-    {"title": "A Certain Hunger", "author": "Chelsea G. Summers"},
-    {"title": "Murder in the Family", "author": "Cara Hunter"},
-    {"title": "One by One", "author": "Ruth Ware"},
-    {"title": "The Crash", "author": "Freida McFadden"},
-    {"title": "The Tenant", "author": "Freida McFadden"},
-    {"title": "The Divorce", "author": "Freida McFadden"},
-    {"title": "Ward D", "author": "Freida McFadden"},
-    {"title": "The Emperor of Gladness", "author": "Ocean Vuong"},
-    {"title": "The Girl Who Was Taken", "author": "Charlie Donlea"},
-    {"title": "Look Closer", "author": "David Ellis"},
-    {"title": "All Her Fault", "author": "Andrea Mara"},
-    {"title": "Confessions", "author": "Kanae Minato"},
-    {"title": "The Wrong Daughter", "author": "Dandy Smith"},
-    {"title": "The Intruder", "author": "Freida McFadden"},
-    {"title": "That's Not My Name", "author": "Megan Lally"},
-    {"title": "You Killed Me First", "author": "John Marrs"},
-    {"title": "Twisted", "author": "Steve Cavanagh"},
-    {"title": "The Favorite Girl", "author": "Monica Arya"},
-    {"title": "This Story Might Save Your Life", "author": "Tiffany Crum"},
-    {"title": "Yellowface", "author": "R.F. Kuang"},
-    {"title": "How To Kill Your Family", "author": "Bella Mackie"},
-    {"title": "How to Kill Men and Get Away With It", "author": "Katy Brent"},
-    {"title": "I Bet You’d Look Good in a Coffin", "author": "Katy Brent"},
-    {"title": "The Murder After the Night Before", "author": "Katy Brent"},
-    {"title": "How To Kill A Guy In Ten Ways", "author": "Eve Kellman"},
-    {"title": "The Reappearance of Rachel Price", "author": "Holly Jackson"},
-    {"title": "The Girl in the Glass Case", "author": "Devashish Sardana"},
-    {"title": "Intercepts", "author": "T. J. Payne"},
-    {"title": "Gregg Olsen", "author": "Gregg Olsen"},
-    {"title": "Five Survive", "author": "Holly Jackson", "isbn": "9780593374160"},
-    {"title": "No Exit", "author": "Taylor Adams", "isbn": "9780062875655"},
-    {"title": "Do No Harm", "author": "Jack Jordan"},
-    {"title": "Tender Is the Flesh", "author": "Agustina Bazterrica"},
-    {"title": "Beneath Cruel Waters", "author": "Jon Bassoff"},
-    {"title": "The Mothers", "author": "Sarah J. Naughton"},
-    {"title": "Witness 8", "author": "Steve Cavanagh", "isbn": "9781668049396"},
-    {"title": "The Cottage", "author": "Lisa Stone"},
-    {"title": "The Last Party", "author": "A.R. Torre"},
-    {"title": "None of This Is True", "author": "Lisa Jewell", "isbn": "9781529195989"},
-    {"title": "Keep It in the Family", "author": "John Marrs"},
-    {"title": "The Butcher", "author": "Jennifer Hillier"},
-    {"title": "Mirror, Mirror, You Lied", "author": "Aggrata Mishra"},
-    {"title": "House of Leaves", "author": "Mark Z. Danielewski", "isbn": "9780375703768"}
+    {
+      "title": "The Wife Upstairs",
+      "author": "Freida McFadden",
+      "description": "A woman becomes involved in the life of a wealthy man whose wife is supposedly dead. As she gets closer to him and his family, she begins to uncover unsettling secrets about the household and the woman who came before her. The past may not be as buried as everyone claims."
+    },
+    {
+      "title": "Human Sacrifices",
+      "author": "María Fernanda Ampuero",
+      "description": "A collection of disturbing short stories exploring violence, inequality, abuse, class differences and the vulnerability of women and children. The stories examine the darker sides of human relationships and society, often blending everyday situations with unsettling horror."
+    },
+    {
+      "title": "Appetite for Innocence",
+      "author": "Lucinda Berry",
+      "description": "A psychological thriller about a young woman whose life becomes entangled with a dangerous predator. It explores manipulation, vulnerability and the devastating consequences of people exploiting innocence and trust."
+    },
+    {
+      "title": "The Push",
+      "author": "Ashley Audrain",
+      "description": "Blythe Connor is determined to become the loving mother she never had. But when her daughter Violet is born, Blythe begins to feel that something is terribly wrong between them. Her husband dismisses her concerns, leaving her questioning her own instincts, her daughter's behaviour and whether she is repeating the mistakes of her mother. A dark exploration of motherhood, inherited trauma and the question of whether a mother can truly trust herself."
+    },
+    {
+      "title": "The Perfect Son",
+      "author": "Freida McFadden",
+      "description": "Erika Cass appears to have the perfect family until a teenage girl disappears from their neighbourhood. The police arrive at her doorstep because her son, Liam, was the last person to see the missing girl. Erika has always had concerns about her son's behaviour, but how much does she really know about him?"
+    },
+    {
+      "title": "The Whisper Man",
+      "author": "Alex North",
+      "description": "After the death of his wife, Tom Kennedy moves with his young son Jake to a seemingly peaceful town, hoping for a fresh start. But the town has a disturbing history: a serial killer known as the Whisper Man once abducted and murdered children there. When another child disappears, old fears return. Jake also begins behaving strangely, claiming to hear someone whispering outside his bedroom."
+    },
+    {
+      "title": "The Return of Ellie Black",
+      "author": "Emiko Jean",
+      "description": "Detective Chelsey Calhoun is investigating the disappearance of a teenage girl when Ellie Black, a young woman who vanished years earlier, suddenly reappears in the woods. Ellie refuses to explain where she has been or what happened to her. As Chelsey tries to uncover the truth, she finds herself confronting painful memories from her own past."
+    },
+    {
+      "title": "If You Tell",
+      "author": "Gregg Olsen",
+      "description": "A true-crime account of the horrifying abuse suffered by three sisters, Nikki, Sami and Tori, at the hands of their mother, Shelly Knotek. Behind the appearance of an ordinary family, Shelly maintains a terrifying household built on manipulation, cruelty and control. The book follows the sisters' experiences, their attempts to survive and the secrets that remained hidden for years."
+    },
+    {
+      "title": "Don't Let Her Stay",
+      "author": "Nicola Sanders",
+      "description": "Joanne is delighted when her husband's daughter Chloe comes to stay with the family. But Chloe's arrival gradually disrupts Joanne's seemingly happy domestic life. Strange incidents begin happening, and Joanne starts questioning whether her stepdaughter is simply struggling with the family situation or deliberately trying to destroy her marriage."
+    },
+    {
+      "title": "The Dream Home",
+      "author": "T.M. Logan",
+      "description": "Adam and Jess move into a beautiful Victorian house with their three children. While exploring the property, Adam discovers a hidden room behind a fitted wardrobe. What initially seems like an unusual feature of the house soon becomes connected to secrets that threaten the family's safety. Adam also has secrets of his own."
+    },
+    {
+      "title": "Take It Back",
+      "author": "Kia Abdullah",
+      "description": "When a young girl with a disability accuses four teenage boys of a horrific crime, the case becomes a high-profile legal battle. Defence lawyer Zara Kaleel takes on the case, but the truth is far from straightforward. As the courtroom battle unfolds, the book explores prejudice, credibility, justice and how society judges victims and accused people."
+    },
+    {
+      "title": "Saving Noah",
+      "author": "Lucinda Berry",
+      "description": "A married couple's teenage son is accused of committing a horrific crime involving a young child. His parents are devastated, but they struggle with an impossible question: how can they continue loving and supporting their son when they are confronted with what he may have done? A deeply unsettling psychological novel about parental love, morality, denial and the limits of forgiveness."
+    },
+    {
+      "title": "The Ex",
+      "author": "Freida McFadden",
+      "description": "A woman discovers that her romantic relationship is becoming complicated by her partner's former girlfriend. What initially appears to be an ordinary relationship with a difficult ex gradually develops into a dangerous situation involving jealousy, secrets and manipulation."
+    },
+    {
+      "title": "The Teacher",
+      "author": "Freida McFadden",
+      "description": "At Caseham High School, a scandal involving a student and a teacher has left the school community divided. Eve Bennett, a maths teacher, is married to another teacher, Nate, and their apparently ordinary marriage hides complicated secrets. As the story unfolds through different perspectives, the relationships between students and teachers become increasingly disturbing."
+    },
+    {
+      "title": "Letters to Milena",
+      "author": "Franz Kafka",
+      "description": "A collection of Kafka's real letters to Milena Jesenská, a Czech journalist and translator. The letters reveal an intense emotional and intellectual connection between the two, exploring love, longing, insecurity, loneliness and Kafka's inner struggles."
+    },
+    {
+      "title": "The Liar's Wife",
+      "author": "Kiersten Modglin",
+      "description": "A psychological thriller centred on a marriage built around deception. A woman's understanding of her husband and their relationship is challenged as secrets and inconsistencies begin to emerge. The story explores how much of a person's life can be fabricated and whether the truth is more dangerous than the lies."
+    },
+    {
+      "title": "Everything We Never Said",
+      "author": "Sloan Harlow",
+      "description": "After the death of her best friend, Ella begins to struggle with grief and guilt. She becomes increasingly drawn to Sawyer, her friend's boyfriend, and the relationship brings complicated emotions to the surface. As Ella tries to make sense of what happened, she discovers that her friend may have been hiding things from her."
+    },
+    {
+      "title": "When I Was You",
+      "author": "Amber Garza",
+      "description": "Kelly Medina is lonely and increasingly obsessed with another woman who shares her name and seems to have the life she wishes she had. When she begins following this other Kelly's social media and becomes involved in her life, curiosity turns into something much darker. The boundaries between the two women's identities and realities begin to blur."
+    },
+    {
+      "title": "Cain's Jawbone",
+      "author": "E. Powys Mathers",
+      "description": "An unusual murder puzzle consisting of 100 pages printed in a deliberately scrambled order. Six murders have taken place, and the reader must rearrange the pages to reconstruct the story, identify the victims and determine who committed the murders. The solution requires careful attention to literary references, clues and chronology."
+    },
+    {
+      "title": "One's Company",
+      "author": "Ashley Hutson",
+      "description": "Bonnie Lincoln wins an enormous lottery prize and decides to use her newfound wealth to recreate the world of the television sitcom Three's Company. She builds an elaborate replica of the show's apartment setting and attempts to live inside her fantasy. But as she becomes increasingly isolated from reality, the line between the fictional world she loves and her actual life begins to disappear."
+    },
+    {
+      "title": "The Coworker",
+      "author": "Freida McFadden",
+      "description": "Dawn Schiff is an awkward, highly organised employee who follows the same routine every day. Her colleague Natalie Farrell is her complete opposite: popular, confident and successful. When Dawn suddenly disappears, Natalie receives a disturbing phone call and becomes involved in finding out what happened. The investigation exposes workplace tensions, hidden resentments and secrets."
+    },
+    {
+      "title": "Life Ceremony",
+      "author": "Sayaka Murata",
+      "description": "A collection of short stories set in strange, unsettling versions of everyday life. Murata explores societies where familiar human customs, including marriage, family, death and relationships, are radically different. The stories challenge conventional ideas about what is normal, acceptable and human."
+    },
+    {
+      "title": "A Certain Hunger",
+      "author": "Chelsea G. Summers",
+      "description": "Dorothy Daniels is a successful food critic with a sophisticated palate, an impressive career and a disturbing secret: she is a cannibalistic serial killer. Told through her reflections on food, desire, relationships and murder, the novel combines dark humour, culinary descriptions and psychological horror."
+    },
+    {
+      "title": "Murder in the Family",
+      "author": "Cara Hunter",
+      "description": "A murder that happened decades ago becomes the subject of a television true-crime documentary. The victim was Luke Ryder, whose murder was never solved. A group of experts, investigators and people connected to the case come together to re-examine the evidence. Presented through interviews, messages, documents and television transcripts, the book invites readers to investigate alongside the characters."
+    },
+    {
+      "title": "One by One",
+      "author": "Ruth Ware",
+      "description": "A group of colleagues from a successful technology company travel to a luxurious ski chalet in the French Alps for a corporate retreat. When an avalanche leaves them stranded, one member of the group goes missing. As the remaining guests become increasingly isolated, it becomes clear that someone may be deliberately targeting them."
+    },
+    {
+      "title": "The Crash",
+      "author": "Freida McFadden",
+      "description": "Eight months pregnant and facing a difficult personal situation, Tegan is driving through a snowstorm when she crashes her car. Injured and stranded, she accepts help from a couple who offer her shelter in their remote cabin. But as she recovers, she begins to realise that the people who rescued her may be more dangerous than the storm she escaped."
+    },
+    {
+      "title": "The Tenant",
+      "author": "Freida McFadden",
+      "description": "Blake Porter loses his high-paying job and begins struggling to afford his home. When a charming woman named Whitney rents a room in his house, the arrangement seems like the perfect solution. But strange things start happening, and Blake begins to suspect that his new tenant knows more about him than she should."
+    },
+    {
+      "title": "The Divorce",
+      "author": "Freida McFadden",
+      "description": "Naomi's seemingly happy marriage collapses when her husband forces her out of their home, takes control of their finances and begins a relationship with a younger woman. Instead of quietly accepting her circumstances, Naomi becomes increasingly fixated on her husband's new girlfriend. Her curiosity leads her towards secrets that could put her own life in danger."
+    },
+    {
+      "title": "Ward D",
+      "author": "Freida McFadden",
+      "description": "Medical student Amy Brenner dreads an overnight shift on Ward D, the hospital's locked psychiatric unit. She has personal reasons for being terrified of this particular assignment, and she desperately wants to keep her past hidden. As the night progresses, strange incidents occur and people begin disappearing."
+    },
+    {
+      "title": "The Emperor of Gladness",
+      "author": "Ocean Vuong",
+      "description": "Set in a small Connecticut town, this literary novel follows Hai, a young Vietnamese American man who is struggling with his life and future. He forms an unexpected bond with an elderly woman, Grazina, who is experiencing dementia, and begins working at a local fast-food restaurant. The novel explores loneliness, immigration, family, friendship and the possibility of finding meaning in ordinary life."
+    },
+    {
+      "title": "The Girl Who Was Taken",
+      "author": "Charlie Donlea",
+      "description": "Two teenage girls, Megan and Nicole, disappear from a small town. While Nicole eventually returns, Megan remains missing. Years later, Megan's sister Livia, a forensic pathologist, becomes determined to uncover what happened to her. As she investigates, she discovers that the case may be connected to a much larger mystery."
+    },
+    {
+      "title": "Look Closer",
+      "author": "David Ellis",
+      "description": "A wealthy Chicago couple's apparently glamorous life is shattered by a brutal murder. As the investigation unfolds, the story moves between different characters and timelines, revealing affairs, betrayals, financial motives and carefully concealed secrets. Everyone appears to have something to hide."
+    },
+    {
+      "title": "All Her Fault",
+      "author": "Andrea Mara",
+      "description": "Marissa Irvine goes to collect her young son Milo from a playdate, but the woman who answers the door claims she has never heard of him. The address was supposedly provided by another mother, and now Milo has disappeared. As Marissa and her husband search for their child, the investigation exposes secrets among the parents and the people closest to them."
+    },
+    {
+      "title": "Confessions",
+      "author": "Kanae Minato",
+      "description": "A middle-school teacher, Yuko Moriguchi, announces that she is resigning after the death of her young daughter. She reveals that her daughter was murdered by two of her own students and that she knows their identities. Rather than simply leaving the matter to the authorities, she delivers a shocking revelation to her class that sets off a chain of revenge and psychological manipulation."
+    },
+    {
+      "title": "The Wrong Daughter",
+      "author": "Dandy Smith",
+      "description": "Olivia was abducted from her childhood bedroom sixteen years ago. Now she has returned, but her sister Caitlin isn't convinced that the woman claiming to be Olivia is really her. A psychological thriller about identity, family secrets and the uncertainty of whether a long-lost loved one is truly who they say they are."
+    },
+    {
+      "title": "The Intruder",
+      "author": "Freida McFadden",
+      "description": "Casey is alone in her remote cabin when a hurricane approaches. During the storm, she discovers a young girl outside, covered in blood and carrying a knife. The girl offers little explanation about who she is or what has happened. Casey must decide whether to help this mysterious stranger or protect herself."
+    },
+    {
+      "title": "That's Not My Name",
+      "author": "Megan Lally",
+      "description": "A teenage girl wakes up in a remote location with no memory of who she is or how she got there. Meanwhile, a teenage boy named Drew insists that his girlfriend Lola has disappeared and that he is desperately trying to find her. Their two stories gradually intersect, raising questions about identity, memory and trust."
+    },
+    {
+      "title": "You Killed Me First",
+      "author": "John Marrs",
+      "description": "Three women, Margot, Anna and Liv, develop a seemingly friendly relationship while concealing deadly secrets. The story opens with a woman trapped inside a bonfire and works backwards to reveal how she got there. A psychological thriller about revenge, deception and dangerous friendships."
+    },
+    {
+      "title": "Twisted",
+      "author": "Steve Cavanagh",
+      "description": "A psychological thriller about a bestselling author whose enormously successful novel has an unsettling connection to real life. As the story unfolds, questions arise about the author's identity, the origins of his work and the people who may have been affected by it. The book plays with the relationship between fiction and reality."
+    },
+    {
+      "title": "The Favorite Girl",
+      "author": "Monica Arya",
+      "description": "Demi Rao takes a job at the wealthy Ivory family's estate. The strange house rules and the family's interest in her gradually reveal that she was selected for a much darker purpose. A psychological thriller exploring obsession, power and control."
+    },
+    {
+      "title": "This Story Might Save Your Life",
+      "author": "Tiffany Crum",
+      "description": "Best friends Benny and Joy host a popular podcast about survival stories. When Joy disappears and Benny is suspected of her murder, he must uncover the truth about their relationship and the secrets they have kept from their audience."
+    },
+    {
+      "title": "Yellowface",
+      "author": "R.F. Kuang",
+      "description": "June Hayward is a struggling writer whose friend Athena Liu is a successful, celebrated author. When Athena dies unexpectedly, June takes possession of an unpublished manuscript and passes it off as her own work. The book becomes a huge success, but June's new identity brings questions of plagiarism, cultural appropriation, race and literary privilege."
+    },
+    {
+      "title": "How To Kill Your Family",
+      "author": "Bella Mackie",
+      "description": "Grace Bernard is in prison for a murder she claims she didn't commit. Her story reveals that she has actually spent years systematically murdering members of her wealthy, estranged father's family. After discovering that her father abandoned her and her mother, Grace develops an elaborate plan for revenge. The novel follows her calculated campaign with dark humour and social commentary."
+    },
+    {
+      "title": "How to Kill Men and Get Away With It",
+      "author": "Katy Brent",
+      "description": "Kitty Collins is a wealthy, glamorous social-media influencer who accidentally kills a man who has been harassing her. Instead of being devastated by what happened, she finds herself strangely satisfied. Her first killing becomes the beginning of a disturbing habit, particularly when she encounters men who behave horribly towards women. A darkly comic thriller about female rage, revenge and social media."
+    },
+    {
+      "title": "I Bet You’d Look Good in a Coffin",
+      "author": "Katy Brent",
+      "description": "The second book featuring Kitty Collins, the murderous influencer from How to Kill Men and Get Away With It. Kitty is still struggling with her increasingly difficult-to-control murderous impulses. This time, one of her targets is Blaze Bundy, an online influencer who spreads misogynistic views. Meanwhile, Kitty travels to the South of France for her mother's wedding."
+    },
+    {
+      "title": "The Murder After the Night Before",
+      "author": "Katy Brent",
+      "description": "A darkly comic murder mystery centred on the aftermath of a wild night out. When a woman wakes up following a night she cannot properly remember, she finds herself facing the possibility that something terrible happened. As she tries to reconstruct the previous evening, the people around her and the events of the night become increasingly suspicious."
+    },
+    {
+      "title": "How To Kill A Guy In Ten Ways",
+      "author": "Eve Kellman",
+      "description": "A darkly humorous thriller centred on a woman navigating the world of dating, men and murder. The story explores female frustration, revenge and the lengths someone might go to when pushed too far. It mixes dating narratives with homicidal fantasies and criminal consequences."
+    },
+    {
+      "title": "The Reappearance of Rachel Price",
+      "author": "Holly Jackson",
+      "description": "Eighteen-year-old Bel Price has spent most of her life surrounded by unanswered questions about her mother's disappearance. Rachel Price vanished when Bel was a baby, and the family has been the subject of a true-crime documentary ever since. During filming, Rachel suddenly reappears after sixteen years. But Bel is not convinced that her mother is telling the truth about what happened."
+    },
+    {
+      "title": "The Girl in the Glass Case",
+      "author": "Devashish Sardana",
+      "description": "A psychological crime thriller involving disturbing crimes against women and a mystery that draws investigators into a dangerous search for the truth. The story explores violence, obsession and the darker side of human behaviour. This description is provisional."
+    },
+    {
+      "title": "Intercepts",
+      "author": "T. J. Payne",
+      "description": "Joe works for a secret government organisation that conducts horrific experiments on human beings. The subjects are kept in sensory deprivation, but the experiments give them the ability to access the senses and experiences of people elsewhere in the world. When his daughter begins experiencing terrifying visions of one of the subjects, Joe realises that the consequences of his work may have followed him home."
+    },
+    {
+      "title": "Five Survive",
+      "author": "Holly Jackson",
+      "description": "Six friends set off on a road trip in an RV, expecting a fun getaway. But when their vehicle breaks down in a remote location, they discover that they are not alone. Someone is watching them and has a weapon trained on the vehicle. The group soon learns that one of them is hiding a secret, and the person outside intends to expose it.",
+      "isbn": "9780593374160"
+    },
+    {
+      "title": "No Exit",
+      "author": "Taylor Adams",
+      "description": "While driving home for Christmas, Darby Thorne gets stranded at a remote highway rest stop during a snowstorm. There, she discovers a young girl locked inside a cage in the back of a van parked outside. With no phone signal and no way to get help, Darby realises that the kidnapper must be one of the people inside the rest stop.",
+      "isbn": "9780062875655"
+    },
+    {
+      "title": "Do No Harm",
+      "author": "Jack Jordan",
+      "description": "A surgeon is forced into an impossible situation when a criminal threatens someone she loves and demands that she kill one of her patients during surgery. With lives hanging in the balance, she must decide whether to obey the demands or risk losing someone close to her. The novel explores moral dilemmas, professional ethics and desperation."
+    },
+    {
+      "title": "Tender Is the Flesh",
+      "author": "Agustina Bazterrica",
+      "description": "In a dystopian world, a deadly virus has made animal meat unsafe for human consumption. Governments and corporations respond by legalising the breeding, slaughter and consumption of human beings. Marcos works in this new industrialised meat-processing system and tries to maintain a sense of normality despite the horrors surrounding him. His life becomes complicated when he receives a specially bred human being as a gift."
+    },
+    {
+      "title": "Beneath Cruel Waters",
+      "author": "Jon Bassoff",
+      "description": "A dark psychological crime novel set in an isolated rural community. It explores the lives of troubled people caught in cycles of violence, secrets and desperation. The story delves into the darkness beneath seemingly ordinary lives and examines how past traumas and destructive relationships can shape people's actions. This description is provisional."
+    },
+    {
+      "title": "The Mothers",
+      "author": "Sarah J. Naughton",
+      "description": "Five women meet through a pregnancy group and become friends. Three years later, one of their husbands goes missing, and their carefully guarded secrets start coming out. A psychological thriller about motherhood, friendship and the dangerous things people hide."
+    },
+    {
+      "title": "Witness 8",
+      "author": "Steve Cavanagh",
+      "description": "Eddie Flynn is a former con artist turned defence lawyer. In this novel, a murder investigation takes an unexpected turn when an apparently ordinary witness becomes central to the case. As Eddie investigates, he encounters a web of deception, manipulation and conflicting accounts."
+    },
+    {
+      "title": "The Cottage",
+      "author": "Lisa Stone",
+      "description": "Jan Hamlin rents an isolated cottage after losing her job and boyfriend. Strange noises and tapping at her window make her realise that someone may be watching her. The seemingly peaceful setting becomes increasingly threatening as she tries to work out who is nearby and why."
+    },
+    {
+      "title": "The Last Party",
+      "author": "A.R. Torre",
+      "description": "Dani Sanders is approaching her fiftieth birthday, but her life is far from perfect. Her career has stalled, her daughter is struggling and her ex-husband continues to complicate her life. Her best friend Mia organises a birthday weekend at a remote property in Topanga Canyon. What should be a glamorous celebration becomes increasingly complicated as personal tensions, secrets and unexpected guests come into play."
+    },
+    {
+      "title": "None of This Is True",
+      "author": "Lisa Jewell",
+      "description": "Alix Summer, a successful podcaster, meets Josie Fair, who shares her birthday and is celebrating her forty-fifth birthday at the same restaurant. The two women strike up a conversation, and Josie eventually suggests that Alix make her the subject of a podcast. Alix becomes fascinated by Josie's unusual life, but as she gets closer, she discovers disturbing inconsistencies and realises that Josie may be hiding something dangerous.",
+      "isbn": "9781529195989"
+    },
+    {
+      "title": "Keep It in the Family",
+      "author": "John Marrs",
+      "description": "Mia and Finn are excited to start a new chapter of their lives when they move into a house together. But their excitement soon turns to horror when they discover something disturbing hidden inside the property. As they investigate, the discovery raises questions about the previous occupants and the possibility that something terrible has been happening behind closed doors."
+    },
+    {
+      "title": "The Butcher",
+      "author": "Jennifer Hillier",
+      "description": "A psychological crime thriller involving a serial killer known as the Butcher, whose horrific crimes have left a lasting mark on a community. Years after the original murders, the past begins to resurface, bringing new danger to people connected to the case. The novel explores the legacy of violence, buried secrets and the possibility that a killer's story may not be over."
+    },
+    {
+      "title": "Mirror, Mirror, You Lied",
+      "author": "Aggrata Mishra",
+      "description": "A psychological thriller built around deception, appearances and the unreliable nature of what people see and believe. The title suggests a story in which reflection and identity play an important role, with the truth concealed behind carefully maintained appearances. This description is provisional because a reliable full synopsis could not be established."
+    },
+    {
+      "title": "House of Leaves",
+      "author": "Mark Z. Danielewski",
+      "description": "A family moves into a house that appears ordinary from the outside, but its interior contains something impossible: the house is larger inside than its external dimensions suggest. A hallway and rooms appear where they shouldn't exist, and the family begins to experience increasingly terrifying events. The story is presented through multiple layers of documents, footnotes, academic commentary and personal accounts, combining psychological horror, labyrinthine mystery and experimental storytelling.",
+      "isbn": "9780375703768"
+    }
   ]
 }

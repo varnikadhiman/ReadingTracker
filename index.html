@@ -1149,6 +1149,7 @@
 function setupFiltersAndListeners() {
     const tabs = document.querySelectorAll('.tab');
     const bookItems = document.querySelectorAll('.book-item');
+    const bookshelf = document.getElementById('bookshelf');
     const bookDetailsPanel = document.getElementById('book-details');
     
     tabs.forEach(tab => {
@@ -1170,6 +1171,7 @@ function setupFiltersAndListeners() {
                     book.style.display = (!isTBR && categories.includes(selectedCategory)) ? 'flex' : 'none';
                 }
             });
+            bookshelf.scrollLeft = 0;
         });
     });
 
@@ -2016,6 +2018,7 @@ async function loadTBRFromJSON() {
         bookItem.setAttribute('data-categories', 'TBR');
         bookItem.setAttribute('data-title', book.title);
         bookItem.setAttribute('data-author', book.author);
+        bookItem.setAttribute('data-description', book.description);
         bookItem.setAttribute('data-genre', 'Fetching genre...');
         bookItem.setAttribute('data-price', 'Fetching price...');
         if (book.isbn) {
@@ -2104,13 +2107,10 @@ async function fetchTBRMetadata(entries) {
         if (metadata) {
             const categories = metadata.categories || [];
             const genre = categories[0] || 'Genre unavailable';
-            const description = cleanDescription(metadata.description || '');
             const saleInfo = metadata.saleInfo || {};
             const price = saleInfo.retailPrice || saleInfo.listPrice;
 
             item.setAttribute('data-genre', genre);
-            if (description) item.setAttribute('data-description', description);
-            else item.setAttribute('data-description', 'Description unavailable');
 
             if (price?.amount && price.currencyCode === 'INR') {
                 item.setAttribute('data-price', `₹${Number(price.amount).toLocaleString('en-IN')}`);
@@ -2147,7 +2147,6 @@ async function fetchTBRMetadata(entries) {
         } else {
             item.setAttribute('data-genre', 'Genre unavailable');
             item.setAttribute('data-price', 'Price unavailable');
-            item.setAttribute('data-description', 'Description unavailable');
 
             if (await knownIsbnCoverPromise) return;
             const cover = await openLibraryCoverPromise;
