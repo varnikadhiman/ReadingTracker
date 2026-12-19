@@ -650,6 +650,13 @@
             border: 1px dashed rgba(212, 165, 116, 0.3);
         }
 
+        .book-item.tbr-item.cover-fallback {
+            background: linear-gradient(145deg, #3d3450 0%, #1a2535 100%);
+            color: var(--candlelight);
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
         /* ========== BOTTOM SECTION - READING HISTORY ========== */
         .bottom-section {
             grid-column: 1 / -1;
@@ -2083,7 +2090,7 @@ async function fetchTBRMetadata(entries) {
             const query = `intitle:${book.title}+inauthor:${book.author}`;
             const response = await fetch(
                 `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&maxResults=5&country=IN`,
-                { signal: AbortSignal.timeout(7000) }
+                { signal: AbortSignal.timeout(5000) }
             );
             if (!response.ok) return null;
             const data = await response.json();
@@ -2094,16 +2101,14 @@ async function fetchTBRMetadata(entries) {
     };
 
     const loadMetadata = async (item, book) => {
+        applyTBRFallback(item);
         const knownIsbnCoverPromise = book.isbn
             ? applyTBRCover(item, `https://books.google.com/books/content?vid=ISBN:${encodeURIComponent(book.isbn)}&printsec=frontcover&img=1&zoom=3&source=gbs_api`)
             : Promise.resolve(false);
-        const openLibraryCoverPromise = fetchTBRCover(book).then(cover => {
-            if (cover && !item.hasAttribute('data-loaded')) {
-                applyFirstAvailableTBRCover(item, cover);
-            }
-            return cover;
-        });
-        const metadata = await searchGoogleBook(book);
+        const [metadata, openLibraryCovers] = await Promise.all([
+            searchGoogleBook(book),
+            fetchTBRCover(book)
+        ]);
         if (metadata) {
             const categories = metadata.categories || [];
             const genre = categories[0] || 'Genre unavailable';
@@ -2117,42 +2122,31 @@ async function fetchTBRMetadata(entries) {
             } else {
                 item.setAttribute('data-price', 'Price unavailable');
             }
-
-            if (await knownIsbnCoverPromise) return;
-            if (item.hasAttribute('data-loaded')) return;
-
-            const googleCover = metadata.imageLinks?.extraLarge ||
-                metadata.imageLinks?.large ||
-                metadata.imageLinks?.medium ||
-                metadata.imageLinks?.thumbnail;
-            const isbn = metadata.industryIdentifiers?.find(identifier =>
-                identifier.type === 'ISBN_13' || identifier.type === 'ISBN_10'
-            )?.identifier;
-            const amazonCover = isbn
-                ? `https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(isbn)}.01.L.jpg`
-                : null;
-
-            if (googleCover && await applyTBRCover(item, googleCover.replace('http://', 'https://'))) {
-                return;
-            }
-
-            const openLibraryCover = await openLibraryCoverPromise;
-            if (openLibraryCover && await applyFirstAvailableTBRCover(item, openLibraryCover)) {
-                return;
-            }
-
-            if (amazonCover) {
-                await applyTBRCover(item, amazonCover);
-            }
         } else {
             item.setAttribute('data-genre', 'Genre unavailable');
             item.setAttribute('data-price', 'Price unavailable');
+        }
 
-            if (await knownIsbnCoverPromise) return;
-            const cover = await openLibraryCoverPromise;
-            if (cover) {
-                await applyFirstAvailableTBRCover(item, cover);
-            }
+        if (await knownIsbnCoverPromise) return;
+
+        const googleCover = metadata?.imageLinks?.extraLarge ||
+            metadata?.imageLinks?.large ||
+            metadata?.imageLinks?.medium ||
+            metadata?.imageLinks?.thumbnail;
+        const isbn = metadata?.industryIdentifiers?.find(identifier =>
+            identifier.type === 'ISBN_13' || identifier.type === 'ISBN_10'
+        )?.identifier;
+        const amazonCover = isbn
+            ? `https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(isbn)}.01.L.jpg`
+            : null;
+        const coverCandidates = [
+            googleCover?.replace('http://', 'https://'),
+            ...openLibraryCovers,
+            amazonCover
+        ].filter(Boolean);
+
+        if (!await applyFirstAvailableTBRCover(item, coverCandidates)) {
+            applyTBRFallback(item);
         }
     };
 
@@ -2177,11 +2171,18 @@ async function applyFirstAvailableTBRCover(item, covers) {
     return false;
 }
 
+function applyTBRFallback(item) {
+    item.style.backgroundImage = 'none';
+    item.classList.add('cover-fallback');
+    item.textContent = item.getAttribute('data-title') || item.textContent;
+    item.setAttribute('data-cover-fallback', 'true');
+}
+
 function applyTBRCover(item, cover) {
     return new Promise(resolve => {
         const img = new Image();
         let settled = false;
-        const timeout = setTimeout(() => finish(false), 5000);
+        const timeout = setTimeout(() => finish(false), 3000);
         const finish = loaded => {
             if (settled) return;
             settled = true;
@@ -2192,6 +2193,8 @@ function applyTBRCover(item, cover) {
                 item.style.backgroundPosition = 'center';
                 item.textContent = '';
                 item.setAttribute('data-loaded', 'true');
+                item.classList.remove('cover-fallback');
+                item.removeAttribute('data-cover-fallback');
                 resolve(true);
                 return;
             }
@@ -2209,7 +2212,7 @@ async function fetchTBRCover(book) {
             const query = `https://openlibrary.org/search.json?title=${encodeURIComponent(book.title)}` +
                 `${includeAuthor ? `&author=${encodeURIComponent(book.author)}` : ''}` +
                 '&limit=10&fields=title,author_name,cover_i,isbn';
-            const response = await fetch(query, { signal: AbortSignal.timeout(7000) });
+            const response = await fetch(query, { signal: AbortSignal.timeout(5000) });
             if (!response.ok) return [];
             const data = await response.json();
             return data.docs || [];
