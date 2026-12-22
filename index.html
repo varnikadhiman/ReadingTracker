@@ -467,11 +467,12 @@
             grid-row: 1;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            overflow: visible;
             background: linear-gradient(135deg, rgba(245, 241, 232, 0.05) 0%, rgba(245, 241, 232, 0.02) 100%);
             border: 1px solid rgba(212, 165, 116, 0.15);
             border-radius: var(--radius-lg);
             padding: var(--spacing-md);
+            min-width: 0;
             min-height: 0;
         }
 
@@ -479,9 +480,33 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
+            z-index: 2;
+            gap: var(--spacing-sm);
             margin-bottom: var(--spacing-md);
             padding-bottom: var(--spacing-sm);
             border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+        }
+
+        @media (min-width: 769px) {
+            .bookshelf-header {
+                padding-right: 130px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .bookshelf-header {
+                padding-right: 284px;
+            }
+
+            .bookshelf-title {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            .bookshelf-header .bookshelf-search {
+                transform: translateY(5px);
+            }
         }
 
         .bookshelf-title {
@@ -493,6 +518,120 @@
             gap: var(--spacing-xs);
             font-family: 'Crimson Text', serif;
             font-style: italic;
+        }
+
+        .bookshelf-search {
+            display: flex;
+            flex: 0 1 360px;
+            min-width: 0;
+            position: relative;
+            gap: var(--spacing-xs);
+            transform: translate(-12px, 5px);
+        }
+
+        .bookshelf-search input {
+            flex: 1;
+            min-width: 0;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: var(--radius-xl);
+            background: rgba(15, 20, 25, 0.65);
+            color: var(--cream);
+            font-family: inherit;
+            font-size: 0.75em;
+        }
+
+        .bookshelf-search input::placeholder {
+            color: rgba(245, 241, 232, 0.65);
+        }
+
+        .bookshelf-search input:focus-visible,
+        .bookshelf-search button:focus-visible,
+        .book-search-suggestion:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+
+        .bookshelf-search button {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            min-height: 44px;
+            padding: 8px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--candlelight);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .bookshelf-search button:hover {
+            background: rgba(212, 165, 116, 0.12);
+        }
+
+        .bookshelf-search button svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-width: 1.8;
+        }
+
+        .book-search-suggestions {
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 48px;
+            left: 0;
+            z-index: 200;
+            max-height: min(240px, 40vh);
+            overflow-y: auto;
+            padding: 4px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: var(--radius-md);
+            background: rgba(15, 20, 25, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .book-search-suggestions[hidden] {
+            display: none;
+        }
+
+        .bookshelf-search .book-search-suggestion {
+            display: block;
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--cream);
+            font-family: inherit;
+            font-size: 0.75em;
+            text-align: left;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .bookshelf-search .book-search-suggestion:hover,
+        .bookshelf-search .book-search-suggestion:focus-visible {
+            background: rgba(212, 165, 116, 0.16);
+            color: var(--candlelight);
+        }
+
+        .search-result-status {
+            margin: 0 0 var(--spacing-sm);
+            color: var(--warm-beige);
+            font-size: var(--text-sm);
+        }
+
+        .search-result-status:empty {
+            display: none;
         }
 
         .tabs {
@@ -643,6 +782,22 @@
         .book-item.active {
             border-color: var(--accent-gold);
             box-shadow: 0 0 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .book-item.search-result::after {
+            content: attr(data-search-label);
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            z-index: 1;
+            padding: 3px 6px;
+            border: 1px solid rgba(244, 216, 168, 0.45);
+            border-radius: 999px;
+            background: rgba(15, 20, 25, 0.88);
+            color: var(--candlelight);
+            font-size: 0.75em;
+            line-height: 1.2;
+            pointer-events: none;
         }
 
         .book-item.dnf {
@@ -923,6 +1078,11 @@
                 gap: 6px;
             }
 
+            .bookshelf-search {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+
             .tabs {
                 margin-bottom: var(--spacing-sm);
                 padding-bottom: 2px;
@@ -1097,6 +1257,24 @@
             <div class="bookshelf-container">
                 <div class="bookshelf-header">
                     <div class="bookshelf-title">My Bookshelf</div>
+                    <form class="bookshelf-search" id="bookshelf-search" role="search">
+                        <input
+                            id="book-search-input"
+                            type="search"
+                            placeholder="Search title or author"
+                            aria-label="Search book titles and authors"
+                            autocomplete="off"
+                            aria-autocomplete="list"
+                            aria-controls="book-search-suggestions"
+                        >
+                        <div class="book-search-suggestions" id="book-search-suggestions" role="listbox" hidden></div>
+                        <button type="submit" aria-label="Search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                                <path d="m15.4 15.4 5 5"></path>
+                            </svg>
+                        </button>
+                    </form>
                 </div>
 
                 <div class="tabs" id="category-tabs">
@@ -1111,6 +1289,7 @@
                     <div class="tab" data-category="TBR">TBR</div>
                 </div>
 
+                <div class="search-result-status" id="search-result-status" role="status" aria-live="polite"></div>
                 <div class="bookshelf" id="bookshelf">
                 </div>
             </div>
@@ -1145,6 +1324,12 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function scrollToTopOnMobile() {
+            if (window.matchMedia('(max-width: 768px)').matches) {
+                scrollToTop();
+            }
+        }
+
         function scrollToBookshelf() {
             const bookshelf = document.querySelector('.bookshelf-container');
             if (bookshelf) {
@@ -1158,28 +1343,161 @@ function setupFiltersAndListeners() {
     const bookItems = document.querySelectorAll('.book-item');
     const bookshelf = document.getElementById('bookshelf');
     const bookDetailsPanel = document.getElementById('book-details');
-    
+    const searchForm = document.getElementById('bookshelf-search');
+    const searchInput = document.getElementById('book-search-input');
+    const suggestionsList = document.getElementById('book-search-suggestions');
+    const searchResultStatus = document.getElementById('search-result-status');
+    const normalizeValue = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const getBookKey = book =>
+        `${normalizeValue(book.getAttribute('data-title') || '')}|` +
+        normalizeValue(book.getAttribute('data-author') || '');
+    const bookshelfBooks = new Set(
+        Array.from(bookItems)
+            .filter(book => !book.classList.contains('tbr-item'))
+            .map(getBookKey)
+    );
+    let selectedCategory = 'all books';
+    let activeSearchQuery = '';
+
+    const suggestions = new Map();
+    bookItems.forEach(book => {
+        [book.getAttribute('data-title'), book.getAttribute('data-author')]
+            .filter(Boolean)
+            .forEach(value => {
+                const normalizedValue = normalizeValue(value);
+                if (normalizedValue && !suggestions.has(normalizedValue)) {
+                    suggestions.set(normalizedValue, value);
+                }
+            });
+    });
+    const suggestionValues = Array.from(suggestions.values());
+    const hideSearchSuggestions = () => {
+        suggestionsList.hidden = true;
+        searchInput.removeAttribute('aria-activedescendant');
+    };
+    const renderSearchSuggestions = () => {
+        const terms = searchInput.value.trim().split(/\s+/).map(normalizeValue).filter(Boolean);
+        suggestionsList.replaceChildren();
+
+        if (!terms.length) {
+            hideSearchSuggestions();
+            return;
+        }
+
+        const matches = suggestionValues
+            .filter(value => {
+                const normalizedSuggestion = normalizeValue(value);
+                return terms.every(term => normalizedSuggestion.includes(term));
+            })
+            .slice(0, 8);
+
+        matches.forEach((value, index) => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.id = `book-search-suggestion-${index}`;
+            option.className = 'book-search-suggestion';
+            option.setAttribute('role', 'option');
+            option.textContent = value;
+            option.addEventListener('click', () => {
+                searchInput.value = value;
+                activeSearchQuery = value.trim();
+                searchInput.focus();
+                hideSearchSuggestions();
+                applyBookFilters();
+            });
+            option.addEventListener('keydown', event => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    const options = Array.from(suggestionsList.querySelectorAll('.book-search-suggestion'));
+                    const direction = event.key === 'ArrowDown' ? 1 : -1;
+                    options[(index + direction + options.length) % options.length].focus();
+                } else if (event.key === 'Escape') {
+                    hideSearchSuggestions();
+                    searchInput.focus();
+                }
+            });
+            suggestionsList.appendChild(option);
+        });
+
+        suggestionsList.hidden = matches.length === 0;
+    };
+
+    searchInput.addEventListener('input', renderSearchSuggestions);
+    searchInput.addEventListener('focus', renderSearchSuggestions);
+    searchInput.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' && !suggestionsList.hidden) {
+            event.preventDefault();
+            suggestionsList.querySelector('.book-search-suggestion')?.focus();
+        } else if (event.key === 'Escape') {
+            hideSearchSuggestions();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!searchForm.contains(event.target)) hideSearchSuggestions();
+    });
+
+    const applyBookFilters = () => {
+        const searchTerms = activeSearchQuery
+            .split(/\s+/)
+            .map(normalizeValue)
+            .filter(Boolean);
+        let visibleCount = 0;
+
+        bookItems.forEach(book => {
+            const categories = book.getAttribute('data-categories').split(',').map(c => c.trim());
+            const isTBR = book.classList.contains('tbr-item');
+            let shouldShow;
+
+            if (searchTerms.length) {
+                const searchableText = normalizeValue(
+                    `${book.getAttribute('data-title') || ''} ${book.getAttribute('data-author') || ''}`
+                );
+                shouldShow = searchTerms.every(term => searchableText.includes(term));
+
+                if (shouldShow) {
+                    book.classList.add('search-result');
+                    book.setAttribute('data-search-label', isTBR ? 'TBR' : 'All');
+                } else {
+                    book.classList.remove('search-result');
+                    book.removeAttribute('data-search-label');
+                }
+            } else {
+                book.classList.remove('search-result');
+                book.removeAttribute('data-search-label');
+
+                if (selectedCategory === 'all books') {
+                    shouldShow = !isTBR;
+                } else if (selectedCategory === 'TBR') {
+                    shouldShow = isTBR && !bookshelfBooks.has(getBookKey(book));
+                } else {
+                    shouldShow = !isTBR && categories.includes(selectedCategory);
+                }
+            }
+
+            book.style.display = shouldShow ? 'flex' : 'none';
+            if (shouldShow) visibleCount++;
+        });
+
+        searchResultStatus.textContent = searchTerms.length && visibleCount === 0
+            ? 'No books match your search.'
+            : '';
+        bookshelf.scrollLeft = 0;
+    };
+
     tabs.forEach(tab => {
         tab.addEventListener('click', function() {
             tabs.forEach(t => t.classList.remove('active'));
             this.classList.add('active');
-            
-            const selectedCategory = this.getAttribute('data-category');
-            
-            bookItems.forEach(book => {
-                const categories = book.getAttribute('data-categories').split(',').map(c => c.trim());
-                const isTBR = book.classList.contains('tbr-item');
-                
-                if (selectedCategory === 'all books') {
-                    book.style.display = isTBR ? 'none' : 'flex';
-                } else if (selectedCategory === 'TBR') {
-                    book.style.display = isTBR ? 'flex' : 'none';
-                } else {
-                    book.style.display = (!isTBR && categories.includes(selectedCategory)) ? 'flex' : 'none';
-                }
-            });
-            bookshelf.scrollLeft = 0;
+            selectedCategory = this.getAttribute('data-category');
+            applyBookFilters();
         });
+    });
+
+    searchForm.addEventListener('submit', event => {
+        event.preventDefault();
+        activeSearchQuery = searchInput.value.trim();
+        hideSearchSuggestions();
+        applyBookFilters();
     });
 
     bookItems.forEach(book => {
@@ -1220,6 +1538,7 @@ function setupFiltersAndListeners() {
                     </div>
                 `;
                 bookDetailsPanel.classList.remove('empty', 'dnf-book');
+                scrollToTopOnMobile();
                 return;
             }
 
@@ -1275,6 +1594,7 @@ function setupFiltersAndListeners() {
                 </div>
             `;
             bookDetailsPanel.classList.remove('empty');
+            scrollToTopOnMobile();
 
             // Fetch description from Google Books API (pass full book object for JSON fallback)
             fetchBookDescription(title, author, this);
