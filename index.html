@@ -1452,7 +1452,8 @@ function setupFiltersAndListeners() {
                 const searchableText = normalizeValue(
                     `${book.getAttribute('data-title') || ''} ${book.getAttribute('data-author') || ''}`
                 );
-                shouldShow = searchTerms.every(term => searchableText.includes(term));
+                shouldShow = searchTerms.every(term => searchableText.includes(term)) &&
+                    !(isTBR && bookshelfBooks.has(getBookKey(book)));
 
                 if (shouldShow) {
                     book.classList.add('search-result');
